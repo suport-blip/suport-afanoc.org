@@ -1,11 +1,17 @@
-<div align="center">
+# AFANOC · Contabilidad, Cuadre y Control de Depósitos
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplicación web local en castellano diseñada a partir del libro `Fitxer_base_contabilitat_2026.xlsx`, preparada para migrar posteriormente a **Firebase (Hosting + Firestore + Authentication)**.
 
-  <h1>Built with AI Studio</h2>
+## Funcionalidades principales
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Importación Mensual (~14 ficheros por mes):** carga múltiple `.xls` / `.xlsx` (individuales o libro consolidado). Extrae el **saldo inicial de la 1.ª línea** y el **saldo final de la última línea hábil**, normaliza meses/años y comprueba la cobertura mensual de las 14 cuentas y cajas de Barcelona, Tarragona, Lleida y Girona.
+- **Tablas Dinámicas y Cuadre Final:** réplica de las pestañas `TABLA TOTAL`, `TABLA BCN`, `TABLA TGN`, `TABLA LLE` y `TABLA GI` con bloques `ENTRADES`, `ENTRADA BANCS`, `SORTIDA BANCS`, `SORTIDES` y bloque inferior de saldos y `QUADRE` (`Total saldo caixes - SALDO TOTAL`), excluyendo automáticamente los movimientos `ENTRE BANCS` y `ENTRE BANCS SEUS`.
+- **Control Mensual de Depósitos:** seguimiento por sede de los 5 depósitos activos (y alta de nuevos depósitos) conectado directamente al `Total saldo caixes` de cada tabla.
+- **Libro Consolidado y Exportación:** búsqueda, filtros, edición inline de conceptos y exportación limpia a `.xlsx`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Ejecución en local
 
-</div>
+```powershell
+npm install
+npm run dev
+```
